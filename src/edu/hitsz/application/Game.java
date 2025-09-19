@@ -3,7 +3,7 @@ package edu.hitsz.application;
 import edu.hitsz.aircraft.*;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
-import edu.hitsz.factory.MobEnemyFactory;
+import edu.hitsz.factory.EnemyFactory;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 
 import javax.swing.*;
@@ -66,7 +66,7 @@ public class Game extends JPanel {
     /**
      * 敌机工厂
      */
-    private MobEnemyFactory mobEnemyFactory;
+    private EnemyFactory enemyFactory;
 
     public Game() {
         heroAircraft = new HeroAircraft(
@@ -77,7 +77,7 @@ public class Game extends JPanel {
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
-        mobEnemyFactory = new MobEnemyFactory();
+        enemyFactory = new EnemyFactory();
         /**
          * Scheduled 线程池，用于定时任务调度
          * 关于alibaba code guide：可命名的 ThreadFactory 一般需要第三方包
@@ -110,7 +110,7 @@ public class Game extends JPanel {
                 if (enemyAircrafts.size() < enemyMaxNumber) {
                     //TODO:概率等数值改为非硬编码，以便调整难度
                     if(Math.random() < 0.2) {
-                        enemyAircrafts.add(mobEnemyFactory.createEliteMobEnemy(
+                        enemyAircrafts.add(enemyFactory.createEliteEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -118,7 +118,7 @@ public class Game extends JPanel {
                                 30
                         ));
                     }else{
-                        enemyAircrafts.add(mobEnemyFactory.createNormalMobEnemy(
+                        enemyAircrafts.add(enemyFactory.createMobEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -128,10 +128,8 @@ public class Game extends JPanel {
                     }
                 }
                 // 飞机射出子弹
-                System.out.println("create aircraft");
                 shootAction();
             }
-
             // 子弹移动
             bulletsMoveAction();
 
@@ -181,8 +179,8 @@ public class Game extends JPanel {
 
     private void shootAction() {
         // 敌机射击
-        for(AbstractAircraft mobAircraft: enemyAircrafts){
-            enemyBullets.addAll(mobAircraft.shoot());
+        for(AbstractAircraft enemy: enemyAircrafts){
+            enemyBullets.addAll(enemy.shoot());
         }
         // 英雄射击
         heroBullets.addAll(heroAircraft.shoot());
@@ -253,7 +251,6 @@ public class Game extends JPanel {
         }
 
         // Todo: 我方获得道具，道具生效
-
     }
 
     /**

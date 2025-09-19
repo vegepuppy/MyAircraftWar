@@ -3,7 +3,6 @@ package edu.hitsz.aircraft;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.factory.BulletFactory;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -12,7 +11,7 @@ import java.util.List;
  * 可发射子弹
  * 子弹速度基准暂定与飞机速度相等
  */
-public class EliteMobEnemy extends AbstractMobEnemy{
+public class EliteEnemy extends AbstractEnemy {
     //TODO:将各类数值改成非硬编码，以便调整难度
 
     //子弹一次发射数量
@@ -31,9 +30,9 @@ public class EliteMobEnemy extends AbstractMobEnemy{
      * @param speedY 精英基准速度，也是子弹基准速度
      * @param hp    初始生命值
      */
-    public EliteMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
+    public EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
-        BulletFactory bulletFactory = new BulletFactory();
+        bulletFactory = new BulletFactory();
     }
 
     @Override
