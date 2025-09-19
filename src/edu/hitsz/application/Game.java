@@ -1,9 +1,12 @@
 package edu.hitsz.application;
 
 import edu.hitsz.aircraft.*;
+import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
 import edu.hitsz.factory.EnemyFactory;
+import edu.hitsz.factory.ItemFactory;
+import edu.hitsz.item.AbstractItem;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 
 import javax.swing.*;
@@ -36,6 +39,7 @@ public class Game extends JPanel {
     private final List<AbstractAircraft> enemyAircrafts;
     private final List<BaseBullet> heroBullets;
     private final List<BaseBullet> enemyBullets;
+    private final List<AbstractItem> items;
 
     /**
      * 屏幕中出现的敌机最大数量
@@ -64,9 +68,10 @@ public class Game extends JPanel {
     private boolean gameOverFlag = false;
 
     /**
-     * 敌机工厂
+     * 工厂类(final)
      */
-    private EnemyFactory enemyFactory;
+    private final EnemyFactory enemyFactory;
+    private final ItemFactory itemFactory;
 
     public Game() {
         heroAircraft = new HeroAircraft(
@@ -77,7 +82,9 @@ public class Game extends JPanel {
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
+        items = new LinkedList<>();
         enemyFactory = new EnemyFactory();
+        itemFactory = new ItemFactory();
         /**
          * Scheduled 线程池，用于定时任务调度
          * 关于alibaba code guide：可命名的 ThreadFactory 一般需要第三方包
@@ -135,6 +142,9 @@ public class Game extends JPanel {
 
             // 飞机移动
             aircraftsMoveAction();
+
+            // 物品移动
+            itemsMoveAction();
 
             // 撞击检测
             crashCheckAction();
@@ -201,6 +211,12 @@ public class Game extends JPanel {
         }
     }
 
+    private void itemsMoveAction() {
+        for (AbstractItem item : items) {
+            item.forward();
+        }
+    }
+
 
 
 
@@ -236,9 +252,18 @@ public class Game extends JPanel {
                     // 敌机损失一定生命值
                     enemyAircraft.decreaseHp(bullet.getPower());
                     bullet.vanish();
-                    if (enemyAircraft.notValid()) {
-                        // TODO 获得分数，产生道具补给
-
+                    if (enemyAircraft.notValid() && enemyAircraft instanceof EliteEnemy) {
+                        double random = Math.random();
+                        if(random < 0.25){
+                            items.add(itemFactory.createBloodItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                                    0,enemyAircraft.getSpeedY()));
+                        }else if(random < 0.5){
+                            items.add(itemFactory.createBombItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                                    0,enemyAircraft.getSpeedY()));
+                        }else if(random < 0.75){
+                            items.add(itemFactory.createBulletItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                                    0,enemyAircraft.getSpeedY()));
+                        }
                         score += 10;
                     }
                 }
@@ -250,7 +275,26 @@ public class Game extends JPanel {
             }
         }
 
-        // Todo: 我方获得道具，道具生效
+        // 我方获得道具，道具生效
+        for(AbstractItem item : items){
+            if(item.notValid()){
+                continue;
+            }
+            if(heroAircraft.crash(item)){
+                switch (item.getItemType()){
+                    case Constants.ItemType.BLOOD:
+                        heroAircraft.decreaseHp(-10);
+                        break;
+                    case Constants.ItemType.BULLET:
+                        System.out.println("BombSupply active!");
+                        break;
+                    case Constants.ItemType.BOMB:
+                        System.out.println("FireSupply active!");
+                        break;
+                }
+                item.vanish();
+            }
+        }
     }
 
     /**
@@ -289,8 +333,10 @@ public class Game extends JPanel {
             this.backGroundTop = 0;
         }
 
-        // 先绘制子弹，后绘制飞机
-        // 这样子弹显示在飞机的下层
+        // 先绘制物品，再绘制子弹，后绘制飞机
+        // 这样子弹显示在飞机的下层，物品显示在子弹的下层
+        paintImageWithPositionRevised(g, items);
+
         paintImageWithPositionRevised(g, enemyBullets);
         paintImageWithPositionRevised(g, heroBullets);
 

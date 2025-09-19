@@ -91,13 +91,28 @@ class EnemyBullet {
 BaseBullet <|-- HeroBullet
 BaseBullet <|-- EnemyBullet
 
-class Item {
-    - type:int
-    + Item(int locationX, int locationY, int speedX, int speedY, int type)
+abstract class AbstractItem {
+    + Item(int locationX, int locationY, int speedX, int speedY)
+    + {abstract} getItemType():int
 }
+
+class BloodItem {
+    + getItemType():int
+}
+
+class BombItem {
+    + getItemType():int
+}
+
+class BulletItem {
+    + getItemType():int
+}
+
+AbstractItem <|-- HeartItem
+
 
 AbstractFlyingObject <|-- AbstractAircraft
 AbstractFlyingObject <|-- BaseBullet
-AbstractFlyingObject <|-- Item
+AbstractFlyingObject <|-- AbstractItem
 
 @enduml
