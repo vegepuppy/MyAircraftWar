@@ -60,6 +60,9 @@ class NormalMobEnemy{
 }
 
 class EliteMobEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
     + EliteMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
     + shoot():List<BaseBullet>
 }

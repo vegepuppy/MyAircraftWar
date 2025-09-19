@@ -6,12 +6,7 @@ import edu.hitsz.bullet.BaseBullet;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * 普通敌机
- * 不可射击
- *
- * @author hitsz
- */
+
 public abstract class AbstractMobEnemy extends AbstractAircraft {
 
     public AbstractMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
