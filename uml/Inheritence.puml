@@ -40,35 +40,37 @@ class HeroAircraft {
     - shootNum:int
     - power:int
     - direction:int
+    - instance
     + HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
     + forward():void
     + shoot():List<BaseBullet>
     + pickupItem(Item item):void
+    + getInstance():HeroAircraft
 }
 
 AbstractAircraft <|-- HeroAircraft
 
-abstract class AbstractMobEnemy {
-    + AbstractMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+abstract class AbstractEnemy {
+    + AbstractEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
     + forward():void
 }
-AbstractAircraft <|-- AbstractMobEnemy
+AbstractAircraft <|-- AbstractEnemy
 
-class NormalMobEnemy{
-    + NormalMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+class MobEnemy{
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
     + shoot():List<BaseBullet>
 }
 
-class EliteMobEnemy{
+class EliteEnemy{
     - shootNum:int
     - power:int
     - direction:int
-    + EliteMobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
     + shoot():List<BaseBullet>
 }
 
-AbstractMobEnemy <|-- NormalMobEnemy
-AbstractMobEnemy <|-- EliteMobEnemy
+AbstractEnemy <|-- MobEnemy
+AbstractEnemy <|-- EliteEnemy
 
 abstract class BaseBullet
 {
@@ -108,11 +110,53 @@ class BulletItem {
     + getItemType():int
 }
 
-AbstractItem <|-- HeartItem
-
+AbstractItem <|-- BloodItem
+AbstractItem <|-- BulletItem
+AbstractItem <|-- BombItem
 
 AbstractFlyingObject <|-- AbstractAircraft
 AbstractFlyingObject <|-- BaseBullet
 AbstractFlyingObject <|-- AbstractItem
 
+interface EnemyFactory {
+    + createEnemy(int locationX, int locationY, int speedX, int speedY, int hp):AbstractEnemy
+}
+EnemyFactory ..> AbstractEnemy
+
+class MobFactory {
+    + createEnemy(int locationX, int locationY, int speedX, int speedY, int hp):MobEnemy
+}
+MobFactory ..> MobEnemy
+
+class EliteFactory {
+    + createEnemy(int locationX, int locationY, int speedX, int speedY, int hp):EliteEnemy
+}
+EliteFactory ..> EliteEnemy
+
+EnemyFactory <|.. MobFactory
+EnemyFactory <|.. EliteFactory
+
+interface ItemFactory {
+    + createItem(int locationX, int locationY, int speedX, int speedY):AbstractItem
+}
+ItemFactory ..> AbstractItem
+
+class BloodItemFactory {
+    + createItem(int locationX, int locationY, int speedX, int speedY):BloodItem
+}
+BloodItemFactory ..> BloodItem
+
+class BombItemFactory {
+    + createItem(int locationX, int locationY, int speedX, int speedY):BombItem
+}
+BombItemFactory ..> BombItem
+
+class BulletItemFactory {
+    + createItem(int locationX, int locationY, int speedX, int speedY):BulletItem
+}
+BulletItemFactory ..> BulletItem
+
+ItemFactory <|.. BloodItemFactory
+ItemFactory <|.. BombItemFactory
+ItemFactory <|.. BulletItemFactory
 @enduml

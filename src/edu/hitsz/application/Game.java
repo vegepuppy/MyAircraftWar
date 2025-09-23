@@ -4,8 +4,7 @@ import edu.hitsz.aircraft.*;
 import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
-import edu.hitsz.factory.EnemyFactory;
-import edu.hitsz.factory.ItemFactory;
+import edu.hitsz.factory.*;
 import edu.hitsz.item.AbstractItem;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 
@@ -70,21 +69,24 @@ public class Game extends JPanel {
     /**
      * 工厂类(final)
      */
-    private final EnemyFactory enemyFactory;
-    private final ItemFactory itemFactory;
+    private final EnemyFactory mobFactory;
+    private final EnemyFactory eliteFactory;
+    private final ItemFactory bloodItemFactory;
+    private final ItemFactory bulletItemFactory;
+    private final ItemFactory bombItemFactory;
 
     public Game() {
-        heroAircraft = new HeroAircraft(
-                Main.WINDOW_WIDTH / 2,
-                Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight() ,
-                0, 0, 100);
+        heroAircraft = HeroAircraft.getInstance();
 
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
         items = new LinkedList<>();
-        enemyFactory = new EnemyFactory();
-        itemFactory = new ItemFactory();
+        mobFactory = new MobFactory();
+        eliteFactory = new EliteFactory();
+        bloodItemFactory = new BloodItemFactory();
+        bombItemFactory = new BombItemFactory();
+        bulletItemFactory = new BulletItemFactory();
         /**
          * Scheduled 线程池，用于定时任务调度
          * 关于alibaba code guide：可命名的 ThreadFactory 一般需要第三方包
@@ -117,7 +119,7 @@ public class Game extends JPanel {
                 if (enemyAircrafts.size() < enemyMaxNumber) {
                     //TODO:概率等数值改为非硬编码，以便调整难度
                     if(Math.random() < 0.2) {
-                        enemyAircrafts.add(enemyFactory.createEliteEnemy(
+                        enemyAircrafts.add(eliteFactory.createEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -125,7 +127,7 @@ public class Game extends JPanel {
                                 30
                         ));
                     }else{
-                        enemyAircrafts.add(enemyFactory.createMobEnemy(
+                        enemyAircrafts.add(mobFactory.createEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -255,13 +257,13 @@ public class Game extends JPanel {
                     if (enemyAircraft.notValid() && enemyAircraft instanceof EliteEnemy) {
                         double random = Math.random();
                         if(random < 0.25){
-                            items.add(itemFactory.createBloodItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                            items.add(bloodItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
                                     0,enemyAircraft.getSpeedY()));
                         }else if(random < 0.5){
-                            items.add(itemFactory.createBombItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                            items.add(bombItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
                                     0,enemyAircraft.getSpeedY()));
                         }else if(random < 0.75){
-                            items.add(itemFactory.createBulletItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
+                            items.add(bulletItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
                                     0,enemyAircraft.getSpeedY()));
                         }
                         score += 10;
