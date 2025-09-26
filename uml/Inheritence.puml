@@ -40,12 +40,12 @@ class HeroAircraft {
     - shootNum:int
     - power:int
     - direction:int
-    - instance
+    - {static} instance
     + HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
     + forward():void
     + shoot():List<BaseBullet>
     + pickupItem(Item item):void
-    + getInstance():HeroAircraft
+    + {static} getInstance():HeroAircraft
 }
 
 AbstractAircraft <|-- HeroAircraft
