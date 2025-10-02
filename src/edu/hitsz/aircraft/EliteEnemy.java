@@ -1,7 +1,8 @@
 package edu.hitsz.aircraft;
 
 import edu.hitsz.bullet.BaseBullet;
-import edu.hitsz.factory.BulletFactory;
+import edu.hitsz.factory.*;
+import edu.hitsz.item.AbstractItem;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -21,7 +22,10 @@ public class EliteEnemy extends AbstractEnemy {
     //子弹方向
     private int direction = 1;
     //子弹工厂
-    private BulletFactory bulletFactory;
+    private static BulletFactory bulletFactory;
+    private static ItemFactory bloodItemFactory;
+    private static ItemFactory bulletItemFactory;
+    private static ItemFactory bombItemFactory;
 
     /**
      * @param locationX 精英位置x坐标
@@ -33,6 +37,25 @@ public class EliteEnemy extends AbstractEnemy {
     public EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
         bulletFactory = new BulletFactory();
+        bloodItemFactory = new BloodItemFactory();
+        bombItemFactory = new BombItemFactory();
+        bulletItemFactory = new BulletItemFactory();
+    }
+
+    @Override
+    public List<AbstractItem> dropItems() {
+        //todo: 难度封装
+        List<AbstractItem> items = new LinkedList<>();
+        AbstractItem item;
+        double random = Math.random();
+        if(random < 0.25) {
+            items.add(bloodItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
+        }else if(random < 0.5) {
+            items.add(bombItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
+        }else if(random < 0.75) {
+            items.add(bulletItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
+        }
+        return items;
     }
 
     @Override
@@ -41,6 +64,7 @@ public class EliteEnemy extends AbstractEnemy {
      * @return 射击出的子弹List
      */
     public List<BaseBullet> shoot() {
+        //todo: 难度封装
         List<BaseBullet> res = new LinkedList<BaseBullet>();
         int x = this.getLocationX();
         int y = this.getLocationY()+direction*2;

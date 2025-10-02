@@ -1,6 +1,7 @@
 package edu.hitsz.aircraft;
 
 import edu.hitsz.bullet.BaseBullet;
+import edu.hitsz.item.AbstractItem;
 
 import java.util.List;
 
@@ -18,6 +19,11 @@ public class MobEnemy extends AbstractEnemy {
      */
     public MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
+    }
+
+    @Override
+    public List<AbstractItem> dropItems() {
+        return List.of();
     }
 
     @Override

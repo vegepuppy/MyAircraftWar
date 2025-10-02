@@ -1,6 +1,9 @@
 package edu.hitsz.aircraft;
 
 import edu.hitsz.application.Main;
+import edu.hitsz.item.AbstractItem;
+
+import java.util.List;
 
 
 public abstract class AbstractEnemy extends AbstractAircraft {
@@ -17,4 +20,6 @@ public abstract class AbstractEnemy extends AbstractAircraft {
             vanish();
         }
     }
+
+    public abstract List<AbstractItem> dropItems();
 }

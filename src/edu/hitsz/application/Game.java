@@ -35,7 +35,7 @@ public class Game extends JPanel {
     private int timeInterval = 40;
 
     private final HeroAircraft heroAircraft;
-    private final List<AbstractAircraft> enemyAircrafts;
+    private final List<AbstractEnemy> enemyAircrafts;
     private final List<BaseBullet> heroBullets;
     private final List<BaseBullet> enemyBullets;
     private final List<AbstractItem> items;
@@ -243,7 +243,7 @@ public class Game extends JPanel {
             if (bullet.notValid()) {
                 continue;
             }
-            for (AbstractAircraft enemyAircraft : enemyAircrafts) {
+            for (AbstractEnemy enemyAircraft : enemyAircrafts) {
                 if (enemyAircraft.notValid()) {
                     // 已被其他子弹击毁的敌机，不再检测
                     // 避免多个子弹重复击毁同一敌机的判定
@@ -254,19 +254,8 @@ public class Game extends JPanel {
                     // 敌机损失一定生命值
                     enemyAircraft.decreaseHp(bullet.getPower());
                     bullet.vanish();
-                    if (enemyAircraft.notValid() && enemyAircraft instanceof EliteEnemy) {
-                        double random = Math.random();
-                        //TODO: 将物品掉落设计为敌机的方法
-                        if(random < 0.25){
-                            items.add(bloodItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
-                                    0,enemyAircraft.getSpeedY()));
-                        }else if(random < 0.5){
-                            items.add(bombItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
-                                    0,enemyAircraft.getSpeedY()));
-                        }else if(random < 0.75){
-                            items.add(bulletItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
-                                    0,enemyAircraft.getSpeedY()));
-                        }
+                    if (enemyAircraft.notValid()) {
+                        items.addAll(enemyAircraft.dropItems());
                         score += 10;
                     }
                 }
