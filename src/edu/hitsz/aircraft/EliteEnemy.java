@@ -21,7 +21,7 @@ public class EliteEnemy extends AbstractEnemy {
     private int power = 30;
     //子弹方向
     private int direction = 1;
-    //子弹工厂
+    //工厂
     private static BulletFactory bulletFactory;
     private static ItemFactory bloodItemFactory;
     private static ItemFactory bulletItemFactory;
@@ -47,7 +47,6 @@ public class EliteEnemy extends AbstractEnemy {
     public List<AbstractItem> dropItems() {
         //todo: 难度封装
         List<AbstractItem> items = new LinkedList<>();
-        AbstractItem item;
         double random = Math.random();
         if(random < 0.25) {
             items.add(bloodItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));

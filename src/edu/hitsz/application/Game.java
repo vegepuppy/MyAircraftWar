@@ -53,7 +53,14 @@ public class Game extends JPanel {
      * 当前时刻
      */
     private int time = 0;
-
+    /**
+     * 当前Boss机状态
+     */
+    private boolean bossState = false;
+    /**
+     * 当前boss战阈值
+     */
+    private int bossScore = 300;
     /**
      * 周期（ms)
      * 指示子弹的发射、敌机的产生频率
@@ -71,9 +78,8 @@ public class Game extends JPanel {
      */
     private final EnemyFactory mobFactory;
     private final EnemyFactory eliteFactory;
-    private final ItemFactory bloodItemFactory;
-    private final ItemFactory bulletItemFactory;
-    private final ItemFactory bombItemFactory;
+    private final EnemyFactory bossFactory;
+    private final EnemyFactory elitePlusFactory;
 
     public Game() {
         heroAircraft = HeroAircraft.getInstance();
@@ -84,9 +90,8 @@ public class Game extends JPanel {
         items = new LinkedList<>();
         mobFactory = new MobFactory();
         eliteFactory = new EliteFactory();
-        bloodItemFactory = new BloodItemFactory();
-        bombItemFactory = new BombItemFactory();
-        bulletItemFactory = new BulletItemFactory();
+        bossFactory = new BossFactory();
+        elitePlusFactory = new ElitePlusFactory();
         /**
          * Scheduled 线程池，用于定时任务调度
          * 关于alibaba code guide：可命名的 ThreadFactory 一般需要第三方包
@@ -116,10 +121,29 @@ public class Game extends JPanel {
                 System.out.println(time);
                 // 新敌机产生
 
+                //boss机产生
+                if(score >= bossScore && !bossState){
+                    enemyAircrafts.add(bossFactory.createEnemy((Main.WINDOW_WIDTH - ImageManager.BOSS_IMAGE.getWidth()),
+                            (int) (Main.WINDOW_HEIGHT * 0.05),
+                            5,
+                            0,
+                            300));
+                    bossState = true;
+                    bossScore += 300;
+                }
                 if (enemyAircrafts.size() < enemyMaxNumber) {
+                    double random = Math.random();
                     //TODO:概率等数值改为非硬编码，以便调整难度
-                    if(Math.random() < 0.2) {
+                    if(random < 0.2) {
                         enemyAircrafts.add(eliteFactory.createEnemy(
+                                (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.ELITE_ENEMY_IMAGE.getWidth())),
+                                (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                                0,
+                                10,
+                                30
+                        ));
+                    }else if(random < 0.9) {
+                        enemyAircrafts.add(mobFactory.createEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -127,10 +151,10 @@ public class Game extends JPanel {
                                 30
                         ));
                     }else{
-                        enemyAircrafts.add(mobFactory.createEnemy(
-                                (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                        enemyAircrafts.add(elitePlusFactory.createEnemy(
+                                (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.ELITE_PLUS_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
-                                0,
+                                5,
                                 10,
                                 30
                         ));
@@ -257,6 +281,7 @@ public class Game extends JPanel {
                     if (enemyAircraft.notValid()) {
                         items.addAll(enemyAircraft.dropItems());
                         score += enemyAircraft.getScore();
+                        if(enemyAircraft instanceof BossEnemy) bossState = false;
                     }
                 }
                 // 英雄机 与 敌机 相撞，均损毁
@@ -355,6 +380,4 @@ public class Game extends JPanel {
         y = y + 20;
         g.drawString("LIFE:" + this.heroAircraft.getHp(), x, y);
     }
-
-
 }

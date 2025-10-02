@@ -38,7 +38,7 @@ public class HeroAircraft extends AbstractAircraft {
      */
     private static HeroAircraft instance = new HeroAircraft(Main.WINDOW_WIDTH / 2,
             Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight() ,
-            0, 0, 100);
+            0, 0, 1000);
 
     /**
      * @param locationX 英雄机位置x坐标
@@ -88,7 +88,7 @@ public class HeroAircraft extends AbstractAircraft {
         switch (item.getItemType()){
             case Constants.ItemType.BLOOD:
                 //todo: 可能要封装成难度相关常量，可能要封装成函数
-                this.decreaseHp(-10);
+                this.decreaseHp(-50);
                 break;
             case Constants.ItemType.BOMB:
                 bombActive();
