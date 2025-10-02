@@ -2,8 +2,10 @@ package edu.hitsz.aircraft;
 
 import edu.hitsz.application.ImageManager;
 import edu.hitsz.application.Main;
+import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.bullet.HeroBullet;
+import edu.hitsz.item.AbstractItem;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -80,6 +82,30 @@ public class HeroAircraft extends AbstractAircraft {
             res.add(bullet);
         }
         return res;
+    }
+
+    public void itemActive(AbstractItem item){
+        switch (item.getItemType()){
+            case Constants.ItemType.BLOOD:
+                //todo: 可能要封装成难度相关常量，可能要封装成函数
+                this.decreaseHp(-10);
+                break;
+            case Constants.ItemType.BOMB:
+                bombActive();
+                break;
+            case Constants.ItemType.BULLET:
+                bulletActive();
+                break;
+
+        }
+    }
+
+    private void bulletActive() {
+        System.out.println("FireSupply active!");
+    }
+
+    private void bombActive() {
+        System.out.println("BombSupply active!");
     }
 
 }

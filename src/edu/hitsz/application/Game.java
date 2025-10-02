@@ -284,17 +284,7 @@ public class Game extends JPanel {
                 continue;
             }
             if(heroAircraft.crash(item)){
-                switch (item.getItemType()){
-                    case Constants.ItemType.BLOOD:
-                        heroAircraft.decreaseHp(-10);
-                        break;
-                    case Constants.ItemType.BULLET:
-                        System.out.println("BombSupply active!");
-                        break;
-                    case Constants.ItemType.BOMB:
-                        System.out.println("FireSupply active!");
-                        break;
-                }
+                heroAircraft.itemActive(item);
                 item.vanish();
             }
         }
