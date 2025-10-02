@@ -40,6 +40,7 @@ public class EliteEnemy extends AbstractEnemy {
         bloodItemFactory = new BloodItemFactory();
         bombItemFactory = new BombItemFactory();
         bulletItemFactory = new BulletItemFactory();
+        this.score = 20;
     }
 
     @Override
