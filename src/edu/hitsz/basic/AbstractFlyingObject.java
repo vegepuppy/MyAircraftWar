@@ -166,6 +166,5 @@ public abstract class AbstractFlyingObject {
     public void vanish() {
         isValid = false;
     }
-
 }
 

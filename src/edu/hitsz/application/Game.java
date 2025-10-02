@@ -256,6 +256,7 @@ public class Game extends JPanel {
                     bullet.vanish();
                     if (enemyAircraft.notValid() && enemyAircraft instanceof EliteEnemy) {
                         double random = Math.random();
+                        //TODO: 将物品掉落设计为敌机的方法
                         if(random < 0.25){
                             items.add(bloodItemFactory.createItem(enemyAircraft.getLocationX(),enemyAircraft.getLocationY(),
                                     0,enemyAircraft.getSpeedY()));
