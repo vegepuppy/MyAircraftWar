@@ -1,0 +1,64 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface ShootStrategy{
+    +executeShoot(AbstractAircraft aircraft):List<BaseBullet>
+}
+
+class CircleShoot{
+    +executeShoot(AbstractAircraft aircraft):List<BaseBullet>
+}
+
+class SpreadShoot{
+    +executeShoot(AbstractAircraft aircraft):List<BaseBullet>
+}
+
+class StraightShoot{
+    +executeShoot(AbstractAircraft aircraft):List<BaseBullet>
+}
+
+ShootStrategy <|.. CircleShoot
+ShootStrategy <|.. SpreadShoot
+ShootStrategy <|.. StraightShoot
+
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+    # direction:int
+    # shootNum:int
+    # power:int
+    # shootStrategy:ShootStrategy
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + decreaseHp(int decrease):void
+    + getHp():int
+    + getDirection():int
+    + getShootNum():int
+    + getPower():int
+    + setShootStrategy(ShootStrategy shootStrategy)
+    + shoot():List<BaseBullet>
+}
+
+AbstractAircraft --> ShootStrategy
+
+class HeroAircraft {
+    - shootNum:int
+    - power:int
+    - direction:int
+    - {static} instance
+    + HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + pickupItem(Item item):void
+    + {static} getInstance():HeroAircraft
+}
+
+AbstractAircraft <|-- HeroAircraft
+
+abstract class AbstractEnemy {
+    + AbstractEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+}
+AbstractAircraft <|-- AbstractEnemy
+
+@enduml
