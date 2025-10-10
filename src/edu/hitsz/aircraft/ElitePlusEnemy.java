@@ -14,6 +14,7 @@ public class ElitePlusEnemy extends AbstractEnemy{
     private static ItemFactory bloodItemFactory;
     private static ItemFactory bulletItemFactory;
     private static ItemFactory bombItemFactory;
+    private static ItemFactory bulletPlusItemFactory;
 
     public ElitePlusEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
@@ -23,6 +24,7 @@ public class ElitePlusEnemy extends AbstractEnemy{
         bulletItemFactory = new BulletItemFactory();
         bloodItemFactory = new BloodItemFactory();
         bombItemFactory = new BombItemFactory();
+        bulletPlusItemFactory = new BulletPlusItemFactory();
         setShootStrategy(new SpreadShoot());
     }
 
@@ -31,12 +33,14 @@ public class ElitePlusEnemy extends AbstractEnemy{
         //todo: 难度封装
         List<AbstractItem> items = new LinkedList<>();
         double random = Math.random();
-        if(random < 1.0/3) {
+        if(random < 1.0/4) {
             items.add(bloodItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
-        }else if(random < 2.0/3) {
+        }else if(random < 2.0/4) {
             items.add(bombItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
-        }else{
+        }else if(random < 3.0/4) {
             items.add(bulletItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
+        }else{
+            items.add(bulletPlusItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
         }
         return items;
     }

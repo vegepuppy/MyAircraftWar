@@ -7,6 +7,7 @@ import edu.hitsz.bullet.HeroBullet;
 import edu.hitsz.item.BloodItem;
 import edu.hitsz.item.BombItem;
 import edu.hitsz.item.BulletItem;
+import edu.hitsz.item.BulletPlusItem;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -40,6 +41,7 @@ public class ImageManager {
     public static BufferedImage BULLET_ITEM_IMAGE;
     public static BufferedImage BOSS_IMAGE;
     public static BufferedImage ELITE_PLUS_IMAGE;
+    public static BufferedImage BULLET_PLUS_ITEM_IMAGE;
 
     static {
         try {
@@ -56,6 +58,7 @@ public class ImageManager {
             BULLET_ITEM_IMAGE =  ImageIO.read(new FileInputStream("src/images/prop_bullet.png"));
             BOSS_IMAGE = ImageIO.read(new FileInputStream("src/images/boss.png"));
             ELITE_PLUS_IMAGE = ImageIO.read(new FileInputStream("src/images/elitePlus.png"));
+            BULLET_PLUS_ITEM_IMAGE = ImageIO.read(new FileInputStream("src/images/prop_bulletPlus.png"));
 
             CLASSNAME_IMAGE_MAP.put(HeroAircraft.class.getName(), HERO_IMAGE);
             CLASSNAME_IMAGE_MAP.put(MobEnemy.class.getName(), MOB_ENEMY_IMAGE);
@@ -67,6 +70,7 @@ public class ImageManager {
             CLASSNAME_IMAGE_MAP.put(BombItem.class.getName(), BOMB_ITEM_IMAGE);
             CLASSNAME_IMAGE_MAP.put(BossEnemy.class.getName(), BOSS_IMAGE);
             CLASSNAME_IMAGE_MAP.put(ElitePlusEnemy.class.getName(), ELITE_PLUS_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(BulletPlusItem.class.getName(), BULLET_PLUS_ITEM_IMAGE);
 
         } catch (IOException e) {
             e.printStackTrace();

@@ -18,6 +18,7 @@ public class EliteEnemy extends AbstractEnemy {
     private static ItemFactory bloodItemFactory;
     private static ItemFactory bulletItemFactory;
     private static ItemFactory bombItemFactory;
+    private static ItemFactory bulletPlusItemFactory;
 
     /**
      * @param locationX 精英位置x坐标
@@ -31,6 +32,7 @@ public class EliteEnemy extends AbstractEnemy {
         bloodItemFactory = new BloodItemFactory();
         bombItemFactory = new BombItemFactory();
         bulletItemFactory = new BulletItemFactory();
+        bulletPlusItemFactory = new BulletPlusItemFactory();
         this.score = 20;
         this.shootNum = 1;
         this.power = 30;
@@ -42,12 +44,14 @@ public class EliteEnemy extends AbstractEnemy {
         //todo: 难度封装
         List<AbstractItem> items = new LinkedList<>();
         double random = Math.random();
-        if(random < 0.25) {
+        if(random < 0.2) {
             items.add(bloodItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
-        }else if(random < 0.5) {
+        }else if(random < 0.4) {
             items.add(bombItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
-        }else if(random < 0.75) {
+        }else if(random < 0.6) {
             items.add(bulletItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
+        }else if(random < 0.8) {
+            items.add(bulletPlusItemFactory.createItem(this.getLocationX(),this.getLocationY(),0,this.getSpeedY()));
         }
         return items;
     }

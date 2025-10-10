@@ -77,6 +77,7 @@ public class HeroAircraft extends AbstractAircraft {
     }
 
     private void bulletPlusActive(){
+        this.shootNum = 15;
         setShootStrategy(new CircleShoot());
     }
 
