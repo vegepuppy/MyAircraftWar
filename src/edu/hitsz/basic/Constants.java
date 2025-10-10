@@ -13,5 +13,6 @@ public final class Constants {
         public static final int BLOOD = 0;
         public static final int BOMB = 1;
         public static final int BULLET = 2;
+        public static final int BULLETPLUS = 3;
     }
 }

@@ -6,6 +6,9 @@ import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.bullet.HeroBullet;
 import edu.hitsz.item.AbstractItem;
+import edu.hitsz.strategy.CircleShoot;
+import edu.hitsz.strategy.SpreadShoot;
+import edu.hitsz.strategy.StraightShoot;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -19,24 +22,9 @@ public class HeroAircraft extends AbstractAircraft {
     /**攻击方式 */
 
     /**
-     * 子弹一次发射数量
-     */
-    private int shootNum = 1;
-
-    /**
-     * 子弹伤害
-     */
-    private int power = 30;
-
-    /**
-     * 子弹射击方向 (向上发射：1，向下发射：-1)
-     */
-    private int direction = -1;
-
-    /**
      * 单例模式的实例，数值参考原来game的地方
      */
-    private static HeroAircraft instance = new HeroAircraft(Main.WINDOW_WIDTH / 2,
+    private static final HeroAircraft instance = new HeroAircraft(Main.WINDOW_WIDTH / 2,
             Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight() ,
             0, 0, 1000);
 
@@ -49,6 +37,10 @@ public class HeroAircraft extends AbstractAircraft {
      */
     private HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
+        this.shootNum = 1;
+        this.direction = -1;
+        this.power = 30;
+        setShootStrategy(new StraightShoot());
     }
 
     //
@@ -59,29 +51,6 @@ public class HeroAircraft extends AbstractAircraft {
     @Override
     public void forward() {
         // 英雄机由鼠标控制，不通过forward函数移动
-    }
-
-    @Override
-    /**
-     * 通过射击产生子弹
-     * @return 射击出的子弹List
-     */
-    public List<BaseBullet> shoot() {
-        //TODO:将速度改成非硬编码，以便调整难度
-        List<BaseBullet> res = new LinkedList<>();
-        int x = this.getLocationX();
-        int y = this.getLocationY() + direction*2;
-        int speedX = 0;
-        int speedY = this.getSpeedY() + direction*5;
-        BaseBullet bullet;
-        //TODO:改成工厂方法
-        for(int i=0; i<shootNum; i++){
-            // 子弹发射位置相对飞机位置向前偏移
-            // 多个子弹横向分散
-            bullet = new HeroBullet(x + (i*2 - shootNum + 1)*10, y, speedX, speedY, power);
-            res.add(bullet);
-        }
-        return res;
     }
 
     public void itemActive(AbstractItem item){
@@ -96,16 +65,22 @@ public class HeroAircraft extends AbstractAircraft {
             case Constants.ItemType.BULLET:
                 bulletActive();
                 break;
-
+            case Constants.ItemType.BULLETPLUS:
+                bulletPlusActive();
+                break;
         }
     }
 
     private void bulletActive() {
-        System.out.println("FireSupply active!");
+        this.shootNum = 5;
+        setShootStrategy(new SpreadShoot());
+    }
+
+    private void bulletPlusActive(){
+        setShootStrategy(new CircleShoot());
     }
 
     private void bombActive() {
         System.out.println("BombSupply active!");
     }
-
 }

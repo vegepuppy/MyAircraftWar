@@ -1,8 +1,8 @@
 package edu.hitsz.aircraft;
 
-import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.factory.*;
 import edu.hitsz.item.AbstractItem;
+import edu.hitsz.strategy.StraightShoot;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -14,15 +14,7 @@ import java.util.List;
  */
 public class EliteEnemy extends AbstractEnemy {
     //TODO:将各类数值改成非硬编码，以便调整难度
-
-    //子弹一次发射数量
-    private int shootNum = 1;
-    //子弹伤害
-    private int power = 30;
-    //子弹方向
-    private int direction = 1;
     //工厂
-    private static BulletFactory bulletFactory;
     private static ItemFactory bloodItemFactory;
     private static ItemFactory bulletItemFactory;
     private static ItemFactory bombItemFactory;
@@ -36,11 +28,13 @@ public class EliteEnemy extends AbstractEnemy {
      */
     public EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY, hp);
-        bulletFactory = new BulletFactory();
         bloodItemFactory = new BloodItemFactory();
         bombItemFactory = new BombItemFactory();
         bulletItemFactory = new BulletItemFactory();
         this.score = 20;
+        this.shootNum = 1;
+        this.power = 30;
+        setShootStrategy(new StraightShoot());
     }
 
     @Override
@@ -58,23 +52,4 @@ public class EliteEnemy extends AbstractEnemy {
         return items;
     }
 
-    @Override
-    /**
-     * 通过射击产生子弹
-     * @return 射击出的子弹List
-     */
-    public List<BaseBullet> shoot() {
-        //todo: 难度封装
-        List<BaseBullet> res = new LinkedList<BaseBullet>();
-        int x = this.getLocationX();
-        int y = this.getLocationY()+direction*2;
-        int speedX = 0;
-        int speedY = this.getSpeedY()+direction*5;
-        BaseBullet bullet;
-        for(int i = 0; i<shootNum; i++){
-            bullet = bulletFactory.createEnemyBullet(x+(i*2 - shootNum + 1)*10,y,speedX,speedY,power);
-            res.add(bullet);
-        }
-        return res;
-    }
 }

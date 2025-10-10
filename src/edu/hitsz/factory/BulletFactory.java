@@ -8,7 +8,7 @@ import edu.hitsz.bullet.HeroBullet;
  */
 public class BulletFactory {
     
-    public HeroBullet creatHeroBullet(int locationX, int locationY, int speedX, int speedY, int power){
+    public HeroBullet createHeroBullet(int locationX, int locationY, int speedX, int speedY, int power){
         return new HeroBullet(locationX, locationY, speedX, speedY, power);
     }
 
