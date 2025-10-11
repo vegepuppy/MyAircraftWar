@@ -4,6 +4,8 @@ import edu.hitsz.aircraft.*;
 import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.dao.ScoreEntry;
+import edu.hitsz.dao.ScoreFileDAO;
 import edu.hitsz.factory.*;
 import edu.hitsz.item.AbstractItem;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
@@ -11,9 +13,14 @@ import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.List;
 import java.util.concurrent.*;
+
+import static java.util.Collections.sort;
 
 /**
  * 游戏主面板，游戏启动
@@ -187,6 +194,14 @@ public class Game extends JPanel {
                 executorService.shutdown();
                 gameOverFlag = true;
                 System.out.println("Game Over!");
+                ScoreFileDAO scoreFileDAO = new ScoreFileDAO();
+                scoreFileDAO.doAdd(new ScoreEntry(score, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+                List<ScoreEntry> entries = scoreFileDAO.getAllEntries();
+                entries.sort(Collections.reverseOrder());
+                int i = 0;
+                for(ScoreEntry entry : entries){
+                    System.out.print("第" + ++i + "名:" + entry.toString());
+                }
             }
         };
 
