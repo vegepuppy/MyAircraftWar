@@ -11,6 +11,10 @@ import java.util.List;
 public class ScoreFileDAO implements ScoreDAO{
 
     public static final Path FILEPATH = Paths.get("src/resources/scoreEntry");
+
+    public ScoreFileDAO() {
+    }
+
     @Override
     public List<ScoreEntry> getAllEntries() {
         List<ScoreEntry> res = new LinkedList<>();

@@ -4,6 +4,7 @@ import edu.hitsz.aircraft.*;
 import edu.hitsz.basic.Constants;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.dao.ScoreDAO;
 import edu.hitsz.dao.ScoreEntry;
 import edu.hitsz.dao.ScoreFileDAO;
 import edu.hitsz.factory.*;
@@ -194,9 +195,9 @@ public class Game extends JPanel {
                 executorService.shutdown();
                 gameOverFlag = true;
                 System.out.println("Game Over!");
-                ScoreFileDAO scoreFileDAO = new ScoreFileDAO();
-                scoreFileDAO.doAdd(new ScoreEntry(score, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
-                List<ScoreEntry> entries = scoreFileDAO.getAllEntries();
+                ScoreDAO scoreDAO = new ScoreFileDAO();
+                scoreDAO.doAdd(new ScoreEntry(score, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+                List<ScoreEntry> entries = scoreDAO.getAllEntries();
                 entries.sort(Collections.reverseOrder());
                 int i = 0;
                 for(ScoreEntry entry : entries){

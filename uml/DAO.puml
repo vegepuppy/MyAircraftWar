@@ -1,0 +1,38 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface ScoreDAO{
+    + getAllEntries():List<ScoreEntry>
+    + doAdd(ScoreEntry s)
+    + doDelete()
+}
+
+class ScoreFileDAO{
+    #{static} FILEPATH:Path
+    + getAllEntries():List<ScoreEntry>
+        + doAdd(ScoreEntry s)
+        + doDelete()
+}
+
+ScoreDAO <|.. ScoreFileDAO
+
+class ScoreEntry {
+  - playerName : String
+  - score : int
+  - time : String
+
+  + ScoreEntry(playerName: String, score: int, time: String)
+  + ScoreEntry(score: int, time: String)
+
+  + compareTo(o: ScoreEntry) : int
+  + toString() : String
+  + getScore() : int
+  + getPlayerName() : String
+  + getTime() : String
+}
+
+Comparable <|.. ScoreEntry
+ScoreFileDAO --> ScoreEntry
+Game ..> ScoreDAO
+
+@enduml
